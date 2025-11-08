@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<!-- saved from url=(0088)file:///C:/Users/valen/OneDrive/Im%C3%A1genes/Escritorio/invitacion_15_jazmin_final.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Invitación - Jazmín - 15 años</title>
+  <link href="./Invitación - Jazmín - 15 años_files/css2" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #fbfaf7;
+      --bg2: #f3efe6;
+      --card: #ffffff;
+      --accent: #cdbb9a;
+      --muted: #7b6f62;
+      --dark: #2b2b2b;
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, var(--bg1), var(--bg2));
+      color: var(--dark);
+      margin:0;
+      padding:28px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:100vh;
+    }
+    .card{
+      background: var(--card);
+      max-width:820px;
+      width:100%;
+      border-radius:16px;
+      box-shadow: 0 14px 30px rgba(20,20,20,0.06);
+      padding:34px;
+      display:flex;
+      gap:28px;
+      align-items:center;
+    }
+    .left{flex:1}
+    .right{width:300px; text-align:center}
+    h1{font-family: 'Playfair Display', serif; font-size:32px; margin:0 0 6px; color:var(--dark);}
+    .name{font-family: 'Playfair Display', serif; font-size:40px; color:var(--accent); margin-top:6px}
+    .subtitle{font-size:15px; color:var(--muted); margin-top:8px}
+    .details{
+      margin-top:18px;
+      padding:12px;
+      border-radius:10px;
+      background: linear-gradient(90deg, rgba(205,187,154,0.06), transparent);
+      color:var(--muted);
+      font-size:15px;
+      line-height:1.45;
+    }
+    .dress{margin-top:12px; font-weight:600; color:var(--dark)}
+    .actions{margin-top:18px; display:flex; gap:10px; flex-wrap:wrap}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:600;
+      font-size:14px;
+      border:1px solid rgba(0,0,0,0.06);
+      background: transparent;
+      color:var(--dark);
+      transition: all .18s ease;
+    }
+    .btn:hover{ transform:translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,0.06);}
+    .btn.primary{
+      background: linear-gradient(180deg, rgba(205,187,154,0.06), rgba(205,187,154,0.08));
+    }
+    .note{font-size:13px; color:var(--muted); margin-top:12px}
+    .footer{font-size:12px; color:var(--muted); margin-top:12px}
+    .countdown{margin-top:14px; display:flex; gap:8px; justify-content:center; align-items:center}
+    .seg{background:#fff; border:1px solid rgba(0,0,0,0.04); padding:12px 8px; border-radius:8px; min-width:56px; text-align:center}
+    .seg .num{font-size:20px; font-weight:700}
+    .seg .lbl{font-size:11px; color:var(--muted)}
+    /* subtle glow on title */
+    h1, .name { animation: glow 4s ease-in-out infinite alternate; }
+    @keyframes glow { from { text-shadow: 0 0 4px rgba(205,187,154,0.12);} to { text-shadow: 0 0 10px rgba(205,187,154,0.28);} }
+    @media (max-width:780px){
+      body{padding:18px}
+      .card{flex-direction:column; padding:20px}
+      .right{width:100%}
+      .name{font-size:32px}
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="region" aria-label="Invitación 15 años Jazmín">
+    <div class="left">
+      <h1>Te invito a mi fiesta</h1>
+      <div class="name">Jazmín</div>
+      <p class="subtitle">Te espero para celebrar mis 15 ✨</p>
+
+      <div class="details" id="details">
+        <div><strong>Fecha:</strong> 03/01/2026</div>
+        <div><strong>Hora:</strong> 21:00 hs</div>
+        <div style="margin-top:8px"><strong>Lugar:</strong> Urbana Lounge – Ruta 55 Km 67.5 (ex fábrica de postes), Balcarce</div>
+        <div style="margin-top:8px"><strong>Dress code:</strong> Elegante</div>
+      </div>
+
+      <div class="actions">
+        <!-- WhatsApp confirm -->
+        <a id="confirmBtn" class="btn primary" href="https://wa.me/5492266515144?text=%C2%A1Hola!%20Confirmo%20mi%20asistencia%20a%20los%2015%20de%20Jazm%C3%ADn%20%F0%9F%92%AB" target="_blank" rel="noopener">Confirmar asistencia</a>
+
+        <!-- Map -->
+        <a id="mapBtn" class="btn" href="https://www.google.com/maps?q=Urbana+Lounge+Ruta+55+Km+67.5+Balcarce" target="_blank" rel="noopener">Ver en mapa</a>
+
+        <!-- Add to calendar will trigger JS -->
+        <button id="addCal" class="btn">Agregar a mi calendario</button>
+      </div>
+
+      <p class="note"></p>
+      <div class="footer"></div>
+    </div>
+
+    <aside class="right">
+      <div style="padding:18px; border-radius:12px; background: linear-gradient(180deg, rgba(205,187,154,0.06), transparent);">
+        <div style="font-size:13px; color:var(--muted);">Faltan</div>
+        <div id="countdown" class="countdown" aria-live="polite">
+          <div class="seg"><div class="num" id="days">56</div><div class="lbl">días</div></div>
+          <div class="seg"><div class="num" id="hours">16</div><div class="lbl">hrs</div></div>
+          <div class="seg"><div class="num" id="minutes">38</div><div class="lbl">min</div></div>
+          <div class="seg"><div class="num" id="seconds">15</div><div class="lbl">seg</div></div>
+        </div>
+
+        <div style="margin-top:12px; font-size:13px; color:var(--muted)">03 de enero de 2026</div>
+      </div>
+    </aside>
+  </main>
+
+<script>
+  // WhatsApp link setup
+  // User number provided: 2266515144 -> formatted to international WA link with Argentina mobile code (549...)
+  const phone = '5492266515144';
+  const waText = encodeURIComponent('¡Hola! Confirmo mi asistencia a los 15 de Jazmín 💫');
+  document.getElementById('confirmBtn').href = `https://wa.me/${phone}?text=${waText}`;
+
+  // Countdown target (Buenos Aires -03:00). Use explicit ISO with offset to avoid timezone surprises.
+  const target = new Date('2026-01-03T21:00:00-03:00');
+
+  function updateCountdown(){
+    const now = new Date();
+    let diff = Math.max(0, target - now);
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    diff -= days * (1000 * 60 * 60 * 24);
+    const hours = Math.floor(diff / (1000 * 60 * 60));
+    diff -= hours * (1000 * 60 * 60);
+    const minutes = Math.floor(diff / (1000 * 60));
+    diff -= minutes * (1000 * 60);
+    const seconds = Math.floor(diff / 1000);
+
+    document.getElementById('days').textContent = String(days).padStart(2,'0');
+    document.getElementById('hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('minutes').textContent = String(minutes).padStart(2,'0');
+    document.getElementById('seconds').textContent = String(seconds).padStart(2,'0');
+  }
+
+  updateCountdown();
+  const interval = setInterval(()=>{ updateCountdown(); if(new Date() >= target) clearInterval(interval); },1000);
+
+  // Add to calendar: create .ics and download
+  document.getElementById('addCal').addEventListener('click', ()=> {
+    const dtStart = new Date('2026-01-03T21:00:00-03:00');
+    const dtEnd = new Date(dtStart.getTime() + 4*60*60*1000); // 4 hours
+    function toICS(d){
+      // ICS requires UTC time in format YYYYMMDDTHHMMSSZ
+      const s = d.toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z';
+      return s;
+    }
+    const icsLines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Invitacion Jazmin//ES',
+      'BEGIN:VEVENT',
+      'UID:' + Date.now() + '@invitacion-jazmin',
+      'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z',
+      'DTSTART:' + toICS(dtStart),
+      'DTEND:' + toICS(dtEnd),
+      'SUMMARY:15 años - Jazmín',
+      'DESCRIPTION:Celebración de los 15 años de Jazmín. Dress code: Elegante.',
+      'LOCATION:Urbana Lounge – Ruta 55 Km 67.5 (ex fábrica de postes), Balcarce',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ];
+    const blob = new Blob([icsLines.join('\\r\\n')], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'invitacion_jazmin.ics';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+</script>
+
+
+</body></html>
